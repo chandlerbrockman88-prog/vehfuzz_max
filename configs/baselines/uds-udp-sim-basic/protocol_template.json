@@ -1,0 +1,166 @@
+{
+  "name": "uds-udp-sim-basic",
+  "fields": [
+    {"offset": 0, "length": 1, "name": "sid", "type": "enum", "statistics": {"values": [16, 17, 34, 39, 46, 49, 62]}},
+    {"offset": 1, "length": 1, "name": "sub_or_hi", "type": "value", "statistics": {}},
+    {"offset": 2, "length": 1, "name": "param_or_lo", "type": "value", "statistics": {}},
+    {"offset": 3, "length": 1, "name": "data0", "type": "value", "statistics": {}},
+    {"offset": 4, "length": 1, "name": "data1", "type": "value", "statistics": {}}
+  ],
+  "constraints": [],
+  "response_map": {},
+  "response_rules": [],
+  "clusters": [],
+  "state_machine": {
+    "states": ["default_session", "extended_session", "security_unlocked"],
+    "initial_state": "default_session",
+    "transitions": [
+      {"from": "default_session", "to": "extended_session", "trigger": "uds:request:10", "count": 1},
+      {"from": "extended_session", "to": "security_unlocked", "trigger": "uds:request:27", "count": 1}
+    ]
+  },
+  "sequence_templates": [],
+  "preconditions": [
+    {
+      "target_group": "uds:request:22:f199",
+      "count": 4,
+      "history": ["uds:request:10:03", "uds:request:27:01", "uds:request:27:02"],
+      "history_steps": [
+        {"index": 0, "group_key": "uds:request:10:03", "role": "request", "sample_hex": "1003", "observation": {"protocol": "uds", "message_kind": "request", "sid": 16}},
+        {"index": 1, "group_key": "uds:request:27:01", "role": "request", "sample_hex": "2701", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}},
+        {"index": 2, "group_key": "uds:request:27:02", "role": "request", "sample_hex": "2702B76E", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}}
+      ],
+      "target_step": {"index": 3, "group_key": "uds:request:22:f199", "role": "request", "sample_hex": "22F199", "observation": {"protocol": "uds", "message_kind": "request", "sid": 34}}
+    },
+    {
+      "target_group": "uds:request:2e:f199",
+      "count": 2,
+      "history": ["uds:request:10:03", "uds:request:27:01", "uds:request:27:02"],
+      "history_steps": [
+        {"index": 0, "group_key": "uds:request:10:03", "role": "request", "sample_hex": "1003", "observation": {"protocol": "uds", "message_kind": "request", "sid": 16}},
+        {"index": 1, "group_key": "uds:request:27:01", "role": "request", "sample_hex": "2701", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}},
+        {"index": 2, "group_key": "uds:request:27:02", "role": "request", "sample_hex": "2702B76E", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}}
+      ],
+      "target_step": {"index": 3, "group_key": "uds:request:2e:f199", "role": "request", "sample_hex": "2EF1991234", "observation": {"protocol": "uds", "message_kind": "request", "sid": 46}}
+    },
+    {
+      "target_group": "uds:request:31:01:0203",
+      "count": 2,
+      "history": ["uds:request:10:03", "uds:request:27:01", "uds:request:27:02"],
+      "history_steps": [
+        {"index": 0, "group_key": "uds:request:10:03", "role": "request", "sample_hex": "1003", "observation": {"protocol": "uds", "message_kind": "request", "sid": 16}},
+        {"index": 1, "group_key": "uds:request:27:01", "role": "request", "sample_hex": "2701", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}},
+        {"index": 2, "group_key": "uds:request:27:02", "role": "request", "sample_hex": "2702B76E", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}}
+      ],
+      "target_step": {"index": 3, "group_key": "uds:request:31:01:0203", "role": "request", "sample_hex": "31010203", "observation": {"protocol": "uds", "message_kind": "request", "sid": 49}}
+    }
+  ],
+  "transition_hints": [
+    {
+      "from": "default_session",
+      "to": "extended_session",
+      "count": 1,
+      "from_step": {"index": 0, "group_key": "uds:request:10:03", "role": "request", "sample_hex": "1003", "observation": {"protocol": "uds", "message_kind": "request", "sid": 16}},
+      "to_step": {"index": 1, "group_key": "uds:request:22:f199", "role": "request", "sample_hex": "22F199", "observation": {"protocol": "uds", "message_kind": "request", "sid": 34}}
+    },
+    {
+      "from": "extended_session",
+      "to": "security_unlocked",
+      "count": 1,
+      "from_step": {"index": 0, "group_key": "uds:request:27:01", "role": "request", "sample_hex": "2701", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}},
+      "to_step": {"index": 1, "group_key": "uds:request:27:02", "role": "request", "sample_hex": "2702B76E", "observation": {"protocol": "uds", "message_kind": "request", "sid": 39}}
+    },
+    {
+      "from": "security_unlocked",
+      "to": "security_unlocked",
+      "count": 1,
+      "from_step": {"index": 0, "group_key": "uds:request:2e:f199", "role": "request", "sample_hex": "2EF1991234", "observation": {"protocol": "uds", "message_kind": "request", "sid": 46}},
+      "to_step": {"index": 1, "group_key": "uds:request:31:01:0203", "role": "request", "sample_hex": "31010203", "observation": {"protocol": "uds", "message_kind": "request", "sid": 49}}
+    }
+  ],
+  "response_features": [
+    {
+      "request_key": "uds:request:22:f190",
+      "protocol": "uds",
+      "rule_family": "uds_read_data",
+      "count": 1,
+      "request": {"sid": 34, "did": 61840},
+      "response_types": {"positive": 1},
+      "response_keys": {"positive": ["uds:positive:22:f190"]},
+      "examples": [
+        {"request_hex": "22F190", "response_hex": "62F1904C56454846555A5A53494D303030303031", "note": "read vin"}
+      ]
+    },
+    {
+      "request_key": "uds:request:22:f199",
+      "protocol": "uds",
+      "rule_family": "uds_read_data",
+      "count": 3,
+      "request": {"sid": 34, "did": 61977},
+      "response_types": {"positive": 1, "negative": 2},
+      "response_keys": {"positive": ["uds:positive:22:f199"], "negative": ["uds:negative:22:33", "uds:negative:22:7f"]},
+      "examples": [
+        {"request_hex": "22F199", "response_hex": "7F2233", "note": "security denied before unlock"},
+        {"request_hex": "22F199", "response_hex": "62F1992026", "note": "read protected did after unlock"}
+      ]
+    },
+    {
+      "request_key": "uds:request:27:01",
+      "protocol": "uds",
+      "rule_family": "uds_security_access",
+      "count": 1,
+      "request": {"sid": 39, "security_subfunction": 1},
+      "response_types": {"positive": 1},
+      "response_keys": {"positive": ["uds:positive:27:01"]},
+      "examples": [
+        {"request_hex": "2701", "response_hex": "67011234", "note": "seed request"}
+      ]
+    },
+    {
+      "request_key": "uds:request:27:02",
+      "protocol": "uds",
+      "rule_family": "uds_security_access",
+      "count": 2,
+      "request": {"sid": 39, "security_subfunction": 2},
+      "response_types": {"positive": 1, "negative": 1},
+      "response_keys": {"positive": ["uds:positive:27:02"], "negative": ["uds:negative:27:35"]},
+      "examples": [
+        {"request_hex": "2702B76E", "response_hex": "6702", "note": "key accepted"}
+      ]
+    },
+    {
+      "request_key": "uds:request:2e:f199",
+      "protocol": "uds",
+      "rule_family": "uds_write_data",
+      "count": 2,
+      "request": {"sid": 46, "did": 61977},
+      "response_types": {"positive": 1, "negative": 1},
+      "response_keys": {"positive": ["uds:positive:2e:f199"], "negative": ["uds:negative:2e:33"]},
+      "examples": [
+        {"request_hex": "2EF1991234", "response_hex": "6EF199", "note": "write protected did"}
+      ]
+    },
+    {
+      "request_key": "uds:request:31:01:0203",
+      "protocol": "uds",
+      "rule_family": "uds_routine_control",
+      "count": 1,
+      "request": {"sid": 49, "subfunction": 1, "routine_id": 515},
+      "response_types": {"positive": 1},
+      "response_keys": {"positive": ["uds:positive:31:01:0203"]},
+      "examples": [
+        {"request_hex": "31010203", "response_hex": "7101020300", "note": "start routine"}
+      ]
+    }
+  ],
+  "blackbox_summary": {
+    "protocol_hint": "uds",
+    "priority_groups": [
+      {"name": "service", "offsets": [0], "field_count": 1},
+      {"name": "payload", "offsets": [1, 2, 3, 4], "field_count": 4}
+    ],
+    "mutable_ranges": [
+      {"offset": 1, "length": 4, "type": "payload"}
+    ]
+  }
+}

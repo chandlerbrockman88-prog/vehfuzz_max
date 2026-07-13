@@ -1,0 +1,24 @@
+campaign:
+  name: doip-basic
+  backend: vehfuzz
+  strategy: basic
+  protocol: doip
+  mode: online
+  cases: 200
+  rx_timeout_s: 0.5
+  require_rx: true
+  interval_s: 0.0
+  schedule:
+    mode: sequential
+    max_parallel: 1
+  seed:
+    type: hex
+    path: seeds.hex
+  protocol_config:
+    version: 0x02
+    payload_type: 0x8001
+  mutators:
+    - type: bitflip
+      probability: 0.01
+    - type: havoc
+      max_ops: 4

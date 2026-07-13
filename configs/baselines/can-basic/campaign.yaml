@@ -1,0 +1,25 @@
+campaign:
+  name: can-basic
+  backend: vehfuzz
+  strategy: basic
+  protocol: can
+  mode: online
+  cases: 200
+  rx_timeout_s: 0.05
+  require_rx: false
+  interval_s: 0.0
+  schedule:
+    mode: sequential
+    max_parallel: 1
+  seed:
+    type: hex
+    path: seeds.hex
+  protocol_config:
+    can_id: 0x7DF
+    is_fd: false
+    parse_isotp: true
+  mutators:
+    - type: bitflip
+      probability: 0.01
+    - type: havoc
+      max_ops: 4

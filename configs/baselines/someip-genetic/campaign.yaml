@@ -1,0 +1,33 @@
+campaign:
+  name: someip-genetic
+  backend: vehfuzz
+  strategy: genetic
+  protocol: someip
+  mode: online
+  cases: 300
+  rx_timeout_s: 0.2
+  require_rx: true
+  interval_s: 0.0
+  schedule:
+    mode: sequential
+    max_parallel: 1
+  seed:
+    type: hex
+    path: seeds.hex
+  protocol_config:
+    service_id: 0x1234
+    method_id: 0x0001
+    client_id: 0x0001
+    session_id: 0x0001
+    protocol_version: 0x01
+    interface_version: 0x01
+    message_type: 0x00
+    return_code: 0x00
+  genetic:
+    population_size: 32
+    elite_ratio: 0.1
+    mutation_rate: 0.25
+    adaptive_mutation: true
+    crossover_rate: 0.7
+    crossover_method: two_point
+    selection_method: tournament

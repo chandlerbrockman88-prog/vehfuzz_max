@@ -1,0 +1,10 @@
+target:
+  name: someip-target
+  type: service
+  adapter:
+    type: udp
+    host: 192.168.0.10
+    port: 30509
+    bind_host: 0.0.0.0
+    bind_port: 0
+    recv_buf: 65535

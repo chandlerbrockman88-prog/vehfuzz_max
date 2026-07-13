@@ -1,0 +1,83 @@
+meta:
+  project_name: "CarFuzz"
+  project_phase: "v0.2-v0.3-skeleton"
+  authorization_id: "AUTH-EXAMPLE-ONLY"
+  approved_by: ""
+  approved_at: ""
+  expires_at: ""
+  operator: ""
+
+enabled_modes:
+  online_replay: true
+  fuzz_plan: true
+  controlled_fuzz: false
+
+target_interface:
+  access_type: "MOCK"
+  device_type: "MockAdapter"
+  channel: "local-memory"
+  bitrate: 500000
+  is_can_fd: false
+  is_extended_id: false
+  request_id: "0x7E0"
+  response_id: "0x7E8"
+  functional_id: "0x7DF"
+  timeout_ms: 1000
+  inter_request_delay_ms: 200
+
+allowed_ecus:
+  - "Gateway_Test"
+
+safety_constraints:
+  max_cases_per_round: 50
+  max_rate_per_second: 5
+  stop_after_consecutive_timeout: 3
+  require_manual_confirm: true
+
+protocol_gatekeeper:
+  allowed_uds_services:
+    - "0x22"
+    - "0x3E"
+  conditionally_allowed_uds_services:
+    "0x10":
+      allowed_subfunctions:
+        - "0x01"
+        - "0x03"
+      forbidden_subfunctions:
+        - "0x02"
+  forbidden_uds_services:
+    - "0x11"
+    - "0x14"
+    - "0x2E"
+    - "0x31"
+    - "0x34"
+    - "0x35"
+    - "0x36"
+    - "0x37"
+    - "0x27"
+    - "0x28"
+    - "0x85"
+
+allowed_dids:
+  - "0xF190"
+  - "0xF187"
+  - "0xF195"
+
+forbidden_dids: []
+
+someip_gatekeeper:
+  allowed_services: []
+  allow_state_changing_methods: false
+  allow_events: false
+
+allowed_mutations:
+  - "boundary_value"
+  - "single_field_mutation"
+  - "known_did_value_variation"
+
+forbidden_mutations:
+  - "random_payload"
+  - "oversized_payload"
+  - "security_key_mutation"
+  - "download_transfer_mutation"
+  - "routine_control_mutation"

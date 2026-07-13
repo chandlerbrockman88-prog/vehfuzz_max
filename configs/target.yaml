@@ -1,0 +1,11 @@
+target:
+  name: uds-target
+  type: ecu
+  adapter:
+    type: isotp
+    channel: can0
+    interface: socketcan
+    tx_id: 0x7E0
+    rx_id: 0x7E8
+    is_extended: false
+    fd: false

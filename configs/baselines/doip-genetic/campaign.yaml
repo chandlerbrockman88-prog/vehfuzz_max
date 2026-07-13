@@ -1,0 +1,27 @@
+campaign:
+  name: doip-genetic
+  backend: vehfuzz
+  strategy: genetic
+  protocol: doip
+  mode: online
+  cases: 300
+  rx_timeout_s: 0.5
+  require_rx: true
+  interval_s: 0.0
+  schedule:
+    mode: sequential
+    max_parallel: 1
+  seed:
+    type: hex
+    path: seeds.hex
+  protocol_config:
+    version: 0x02
+    payload_type: 0x8001
+  genetic:
+    population_size: 32
+    elite_ratio: 0.1
+    mutation_rate: 0.25
+    adaptive_mutation: true
+    crossover_rate: 0.7
+    crossover_method: two_point
+    selection_method: tournament

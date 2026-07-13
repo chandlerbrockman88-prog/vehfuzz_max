@@ -1,0 +1,8 @@
+target:
+  name: can-target
+  type: ecu
+  adapter:
+    type: socketcan
+    channel: can0
+    interface: socketcan
+    fd: false

@@ -1,0 +1,12 @@
+target:
+  name: doip-target
+  type: service
+  adapter:
+    type: doip
+    host: 192.168.0.10
+    port: 13400
+    tester_addr: 0x0E00
+    ecu_addr: 0x0E01
+    routing_activation: true
+    activation_type: 0x00
+    timeout_s: 2.0

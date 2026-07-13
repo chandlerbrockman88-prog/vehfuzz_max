@@ -1,0 +1,44 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build artifacts
+build/*
+!build/
+!build/README.md
+!build/pyinstaller.spec
+dist/
+*.egg-info/
+
+# Virtual envs
+.venv/
+venv/
+
+# Local tool configs
+.claude/
+.codex
+
+# Local runs/artifacts (kept out of git)
+runs/
+outputs/
+configs/generated/
+
+# Editors/OS
+.DS_Store
+Thumbs.db
+
+# Local backup files
+*.bak
+
+# Temporary directories
+.tmp/
+.tmp_*/
+
+# Research materials kept only locally (PDFs, pptx, docx, surveys)
+document/
+
+
+# Personal local files
+personal/
+copy.zip

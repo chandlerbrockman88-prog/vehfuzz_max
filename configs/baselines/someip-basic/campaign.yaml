@@ -1,0 +1,30 @@
+campaign:
+  name: someip-basic
+  backend: vehfuzz
+  strategy: basic
+  protocol: someip
+  mode: online
+  cases: 200
+  rx_timeout_s: 0.2
+  require_rx: true
+  interval_s: 0.0
+  schedule:
+    mode: sequential
+    max_parallel: 1
+  seed:
+    type: hex
+    path: seeds.hex
+  protocol_config:
+    service_id: 0x1234
+    method_id: 0x0001
+    client_id: 0x0001
+    session_id: 0x0001
+    protocol_version: 0x01
+    interface_version: 0x01
+    message_type: 0x00
+    return_code: 0x00
+  mutators:
+    - type: bitflip
+      probability: 0.01
+    - type: havoc
+      max_ops: 4

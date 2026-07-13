@@ -1,0 +1,28 @@
+campaign:
+  name: can-genetic
+  backend: vehfuzz
+  strategy: genetic
+  protocol: can
+  mode: online
+  cases: 300
+  rx_timeout_s: 0.05
+  require_rx: false
+  interval_s: 0.0
+  schedule:
+    mode: sequential
+    max_parallel: 1
+  seed:
+    type: hex
+    path: seeds.hex
+  protocol_config:
+    can_id: 0x7DF
+    is_fd: false
+    parse_isotp: true
+  genetic:
+    population_size: 32
+    elite_ratio: 0.1
+    mutation_rate: 0.25
+    adaptive_mutation: true
+    crossover_rate: 0.7
+    crossover_method: two_point
+    selection_method: tournament
